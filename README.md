@@ -1,20 +1,39 @@
-# Application de prediction du diabete / تطبيق توقع السكري
+# Application de prediction du diabete
 
-Application Flask bilingue francais/arabe pour estimer le risque de diabete a
-partir des donnees medicales du patient.
+Application Flask en francais/arabe qui estime le risque de diabete a partir
+des donnees medicales d'un patient. Les predictions peuvent etre sauvegardees
+dans une base PostgreSQL.
 
-تطبيق Flask بالفرنسية والعربية لتقدير خطر السكري اعتمادا على بيانات المريض.
+## Ce que fait l'application
 
-## Fonctionnalites / المزايا
+- Affiche un formulaire patient.
+- Calcule une prediction avec un modele deja entraine.
+- Affiche le resultat et le pourcentage de risque.
+- Sauvegarde les predictions dans PostgreSQL.
+- Affiche les dossiers recents sur `/patients`.
+- Permet de changer la langue de l'interface entre francais et arabe.
 
-- Formulaire bilingue pour les donnees patient
-- Switch de langue FR/AR dans la navigation
-- Sauvegarde des predictions dans PostgreSQL
-- Page des dossiers patients recents
-- Validation claire des champs
-- Tests avec la bibliotheque standard Python
+## Prerequis
 
-## Installation / التثبيت
+Avant de lancer le projet, installer:
+
+- Python 3.10 ou plus recent
+- PostgreSQL
+- Git, si le projet est telecharge avec `git clone`
+
+## 1. Recuperer le projet
+
+Avec Git:
+
+```bash
+git clone <URL_DU_PROJET>
+cd diabetes_prediction_app
+```
+
+Ou bien telecharger le projet en ZIP, l'extraire, puis ouvrir un terminal dans
+le dossier `diabetes_prediction_app`.
+
+## 2. Creer l'environnement Python
 
 ```bash
 python -m venv venv
@@ -22,35 +41,84 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Lancer l'application / تشغيل التطبيق
+Sur Windows PowerShell:
 
-```bash
-python app.py
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-Ouvrez `http://127.0.0.1:5000`.
+## 3. Installer et preparer PostgreSQL
 
-Utilisez les boutons `FR` et `AR` en haut de page pour changer la langue.
-Le choix reste actif pendant la session.
+Demarrer PostgreSQL, puis ouvrir un terminal PostgreSQL.
 
-## Lancer les tests / تشغيل الاختبارات
+Sur Linux, on peut souvent utiliser:
 
 ```bash
-python -m unittest -v
+sudo -u postgres psql
 ```
 
-## Base de donnees / قاعدة البيانات
+Dans PostgreSQL, creer un utilisateur et une base de donnees:
 
-`database.py` lit ces variables d'environnement, avec des valeurs locales par defaut:
+```sql
+CREATE USER test WITH PASSWORD 'test123';
+CREATE DATABASE diabetes_db OWNER test;
+GRANT ALL PRIVILEGES ON DATABASE diabetes_db TO test;
+```
 
-- `DB_HOST`
-- `DB_PORT`
-- `DB_NAME`
-- `DB_USER`
-- `DB_PASSWORD`
-- `SECRET_KEY` pour la session Flask
+Quitter PostgreSQL:
 
-Exemple:
+```sql
+\q
+```
+
+Ces valeurs correspondent aux valeurs par defaut utilisees par le projet:
+
+- base de donnees: `diabetes_db`
+- utilisateur: `test`
+- mot de passe: `test123`
+- hote: `localhost`
+- port: `5432`
+
+## 4. Creer la table des predictions
+
+L'application cree automatiquement la table au moment de sauvegarder ou
+d'afficher les dossiers patients.
+
+Si vous voulez la creer manuellement, connectez-vous a la base:
+
+```bash
+psql -h localhost -p 5432 -U test -d diabetes_db
+```
+
+Puis executez:
+
+```sql
+CREATE TABLE IF NOT EXISTS patient_predictions (
+    id SERIAL PRIMARY KEY,
+    patient_name VARCHAR(150) NOT NULL,
+    pregnancies DOUBLE PRECISION NOT NULL,
+    glucose DOUBLE PRECISION NOT NULL,
+    blood_pressure DOUBLE PRECISION NOT NULL,
+    skin_thickness DOUBLE PRECISION NOT NULL,
+    insulin DOUBLE PRECISION NOT NULL,
+    bmi DOUBLE PRECISION NOT NULL,
+    diabetes_pedigree_function DOUBLE PRECISION NOT NULL,
+    age DOUBLE PRECISION NOT NULL,
+    result VARCHAR(50) NOT NULL,
+    probability_percent DOUBLE PRECISION NOT NULL,
+    is_high_risk BOOLEAN NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## 5. Configurer les variables d'environnement
+
+Si vous avez utilise les valeurs par defaut ci-dessus, cette etape est
+facultative.
+
+Pour configurer explicitement la connexion:
 
 ```bash
 export DB_HOST=localhost
@@ -61,26 +129,62 @@ export DB_PASSWORD=test123
 export SECRET_KEY=change-me
 ```
 
-L'application cree automatiquement cette table lors de la sauvegarde ou de
-l'affichage des dossiers:
+Sur Windows PowerShell:
 
-```sql
-patient_predictions
+```powershell
+$env:DB_HOST="localhost"
+$env:DB_PORT="5432"
+$env:DB_NAME="diabetes_db"
+$env:DB_USER="test"
+$env:DB_PASSWORD="test123"
+$env:SECRET_KEY="change-me"
 ```
 
-Les dossiers sauvegardes sont disponibles ici:
+## 6. Lancer l'application
+
+```bash
+python app.py
+```
+
+Ouvrir ensuite:
+
+```text
+http://127.0.0.1:5000
+```
+
+Page des dossiers patients sauvegardes:
 
 ```text
 http://127.0.0.1:5000/patients
 ```
 
-Si PostgreSQL n'est pas lance, la prediction fonctionne encore, mais la page de
-resultat affiche un avertissement de sauvegarde.
+Si PostgreSQL n'est pas lance ou si les identifiants sont incorrects, la
+prediction fonctionne encore, mais la sauvegarde et la page des dossiers
+patients afficheront une erreur.
 
-## Entrainement du modele / تدريب النموذج
+## 7. Lancer les tests
 
-Pour reentrainer le modele et regenerer `diabetes_model.pkl` et `scaler.pkl`:
+```bash
+python -m unittest -v
+```
+
+## 8. Reentrainer le modele
+
+Le projet contient deja `diabetes_model.pkl` et `scaler.pkl`.
+
+Pour reentrainer le modele a partir de `diabetes.csv`:
 
 ```bash
 python train_model.py
 ```
+
+## Probleme frequent: connexion PostgreSQL refusee
+
+Verifier que:
+
+- PostgreSQL est installe et demarre.
+- La base `diabetes_db` existe.
+- L'utilisateur `test` existe.
+- Le mot de passe est bien `test123`, sauf si vous avez configure une autre
+  valeur dans `DB_PASSWORD`.
+- Le port PostgreSQL est bien `5432`.
