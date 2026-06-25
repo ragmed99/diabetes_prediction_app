@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('predict_title') }}{% endblock %}
+
+{% block content %}
+<main class="page narrow">
+    <div class="page-heading">
+        <p class="eyebrow">{{ t('new_assessment') }}</p>
+        <h1>{{ t('patient_form') }}</h1>
+        <p>{{ t('form_help') }}</p>
+    </div>
+
+    {% if errors %}
+        <div class="alert" role="alert">
+            <strong>{{ t('fix_fields') }}:</strong>
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form class="form-shell" method="POST" action="/predict">
+        <section class="form-section">
+            <h2>{{ t('patient') }}</h2>
+            <label class="full-width">
+                {{ t('patient_name') }}
+                <input type="text" name="patient_name" placeholder="{{ t('patient_name_placeholder') }}" value="{{ form_data.get('patient_name', '') }}" required>
+            </label>
+        </section>
+
+        <section class="form-section">
+            <h2>{{ t('medical_metrics') }}</h2>
+            <div class="form-grid">
+                <label>
+                    {{ t('pregnancies') }}
+                    <input type="number" min="0" max="25" name="pregnancies" value="{{ form_data.get('pregnancies', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('glucose') }}
+                    <input type="number" min="1" max="300" step="0.01" name="glucose" value="{{ form_data.get('glucose', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('blood_pressure') }}
+                    <input type="number" min="1" max="200" step="0.01" name="blood_pressure" value="{{ form_data.get('blood_pressure', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('skin_thickness') }}
+                    <input type="number" min="1" max="100" step="0.01" name="skin_thickness" value="{{ form_data.get('skin_thickness', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('insulin') }}
+                    <input type="number" min="1" max="900" step="0.01" name="insulin" value="{{ form_data.get('insulin', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('bmi') }}
+                    <input type="number" min="1" max="80" step="0.01" name="bmi" value="{{ form_data.get('bmi', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('diabetes_pedigree_function') }}
+                    <input type="number" min="0" max="3" step="0.001" name="diabetes_pedigree_function" value="{{ form_data.get('diabetes_pedigree_function', '') }}" required>
+                </label>
+
+                <label>
+                    {{ t('age') }}
+                    <input type="number" min="1" max="120" name="age" value="{{ form_data.get('age', '') }}" required>
+                </label>
+            </div>
+        </section>
+
+        <div class="form-actions">
+            <button class="button" type="submit">{{ t('save_and_predict') }}</button>
+            <a class="button secondary" href="/patients">{{ t('view_records') }}</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

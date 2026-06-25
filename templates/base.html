@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ text_dir }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ t('app_title') }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">
+            <span class="brand-mark">D</span>
+            <span>{{ t('brand') }}</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="/">{{ t('home') }}</a>
+            <a href="/predict">{{ t('predict') }}</a>
+            <a href="/patients">{{ t('patients') }}</a>
+            <span class="language-switch" aria-label="{{ t('language') }}">
+                <a class="{{ 'active' if lang == 'fr' else '' }}" href="{{ url_for('set_language', language='fr', next=request.full_path) }}">{{ t('switch_fr') }}</a>
+                <a class="{{ 'active' if lang == 'ar' else '' }}" href="{{ url_for('set_language', language='ar', next=request.full_path) }}">{{ t('switch_ar') }}</a>
+            </span>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

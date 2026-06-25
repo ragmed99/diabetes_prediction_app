@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('app_title') }}{% endblock %}
+
+{% block content %}
+<main class="page">
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">{{ t('clinical_support') }}</p>
+            <h1>{{ t('app_title') }}</h1>
+
+            <p class="hero-copy">
+                {{ t('home_copy') }}
+            </p>
+
+            <div class="hero-actions">
+                <a class="button" href="/predict">{{ t('start') }}</a>
+                <a class="button secondary" href="/patients">{{ t('view_records') }}</a>
+            </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Resume du systeme">
+            <div>
+                <span class="metric">8</span>
+                <span class="metric-label">{{ t('health_inputs') }}</span>
+            </div>
+            <div>
+                <span class="metric">ML</span>
+                <span class="metric-label">{{ t('risk_estimate') }}</span>
+            </div>
+            <div>
+                <span class="metric">DB</span>
+                <span class="metric-label">{{ t('saved_records') }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-grid" aria-label="{{ t('features') }}">
+        <article>
+            <h2>{{ t('fast_screening') }}</h2>
+            <p>{{ t('fast_screening_text') }}</p>
+        </article>
+        <article>
+            <h2>{{ t('patient_history') }}</h2>
+            <p>{{ t('patient_history_text') }}</p>
+        </article>
+        <article>
+            <h2>{{ t('safety_note') }}</h2>
+            <p>{{ t('safety_note_text') }}</p>
+        </article>
+    </section>
+</main>
+{% endblock %}

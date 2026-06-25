@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('records_title') }}{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading split-heading">
+        <div>
+            <p class="eyebrow">{{ t('database_history') }}</p>
+            <h1>{{ t('records_title') }}</h1>
+            <p>{{ t('records_help') }}</p>
+        </div>
+        <a class="button" href="/predict">{{ t('new_prediction') }}</a>
+    </div>
+
+    {% if error %}
+        <div class="alert" role="alert">
+            {{ t('load_records_failed') }}
+        </div>
+    {% elif records %}
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{ t('id') }}</th>
+                        <th>{{ t('patient') }}</th>
+                        <th>{{ t('age') }}</th>
+                        <th>{{ t('glucose') }}</th>
+                        <th>BMI</th>
+                        <th>{{ t('result') }}</th>
+                        <th>{{ t('probability') }}</th>
+                        <th>{{ t('date') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>#{{ record.id }}</td>
+                            <td>{{ record.patient_name }}</td>
+                            <td>{{ record.age }}</td>
+                            <td>{{ record.glucose }}</td>
+                            <td>{{ record.bmi }}</td>
+                            <td>
+                                <span class="badge {{ 'danger' if record.is_high_risk else 'safe' }}">
+                                    {{ t('high_risk') if record.is_high_risk else t('low_risk') }}
+                                </span>
+                            </td>
+                            <td>{{ record.probability_percent }}%</td>
+                            <td>{{ record.created_at.strftime('%Y-%m-%d %H:%M') if record.created_at else '' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <section class="empty-state">
+            <h2>{{ t('no_records') }}</h2>
+            <p>{{ t('no_records_help') }}</p>
+            <a class="button" href="/predict">{{ t('create_first_prediction') }}</a>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

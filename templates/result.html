@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('result_title') }}{% endblock %}
+
+{% block content %}
+<main class="page narrow">
+    <section class="result {{ 'high-risk' if is_high_risk else 'low-risk' }}">
+        <p class="eyebrow">{{ t('estimated_result_for') }} {{ patient_name }}</p>
+        <h1>{{ result }}</h1>
+        <div class="probability">
+            <span>{{ probability }}%</span>
+            <small>{{ t('model_probability') }}</small>
+        </div>
+    </section>
+
+    {% if saved_record_id %}
+        <div class="success" role="status">
+            {{ t('saved_record') }} #{{ saved_record_id }}.
+        </div>
+    {% endif %}
+
+    {% if save_error %}
+        <div class="alert" role="alert">
+            {{ t('save_failed') }}
+        </div>
+    {% endif %}
+
+    <section class="content-section">
+        <h2>{{ t('patient_information') }}</h2>
+        <dl class="details">
+            <div><dt>{{ t('age') }}</dt><dd>{{ values.age }}</dd></div>
+            <div><dt>{{ t('pregnancies') }}</dt><dd>{{ values.pregnancies }}</dd></div>
+            <div><dt>{{ t('glucose') }}</dt><dd>{{ values.glucose }}</dd></div>
+            <div><dt>{{ t('blood_pressure') }}</dt><dd>{{ values.blood_pressure }}</dd></div>
+            <div><dt>{{ t('skin_thickness') }}</dt><dd>{{ values.skin_thickness }}</dd></div>
+            <div><dt>{{ t('insulin') }}</dt><dd>{{ values.insulin }}</dd></div>
+            <div><dt>{{ t('bmi') }}</dt><dd>{{ values.bmi }}</dd></div>
+            <div><dt>{{ t('diabetes_pedigree_function') }}</dt><dd>{{ values.diabetes_pedigree_function }}</dd></div>
+        </dl>
+    </section>
+
+    <p class="note">
+        <strong>{{ t('important') }}:</strong> {{ t('medical_warning') }}
+    </p>
+
+    <div class="form-actions">
+        <a class="button" href="/predict">{{ t('new_prediction') }}</a>
+        <a class="button secondary" href="/patients">{{ t('view_records') }}</a>
+    </div>
+</main>
+{% endblock %}

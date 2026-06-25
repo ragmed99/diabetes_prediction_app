@@ -1,0 +1,205 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3133 >>
+stream
+BT /F1 9 Tf 72 795 Td (Diabetes Prediction App Documentation) Tj ET
+72 785 m 540 785 l S
+BT /F1 16 Tf 72 744 Td (Project Documentation) Tj ET
+72 736 m 540 736 l S
+BT /F1 10.5 Tf 72 718 Td (Diabetes Prediction App) Tj ET
+BT /F1 10.5 Tf 72 699 Td (This document explains how the application works and the purpose of each file in the) Tj ET
+BT /F1 10.5 Tf 72 684 Td (project.) Tj ET
+BT /F1 10.5 Tf 72 665 Td (Generated for the diabetes_prediction_app workspace.) Tj ET
+BT /F1 16 Tf 72 630 Td (1. App Overview) Tj ET
+72 622 m 540 622 l S
+BT /F1 10.5 Tf 72 604 Td (This project is a Flask web application that estimates diabetes risk from patient medical) Tj ET
+BT /F1 10.5 Tf 72 589 Td (values. A user opens the web page, enters patient data, receives a model prediction, and the) Tj ET
+BT /F1 10.5 Tf 72 574 Td (app attempts to save that prediction in a PostgreSQL database.) Tj ET
+BT /F1 10.5 Tf 72 555 Td (The app supports two interface languages: French and Arabic. The selected language is stored) Tj ET
+BT /F1 10.5 Tf 72 540 Td (in the Flask session, so the user can switch between FR and AR from the navigation bar.) Tj ET
+BT /F1 10.5 Tf 72 521 Td (Important note: the application is a screening and education tool. It is not a medical) Tj ET
+BT /F1 10.5 Tf 72 506 Td (diagnosis system and should not replace advice from a doctor.) Tj ET
+BT /F1 16 Tf 72 471 Td (2. Main Technologies) Tj ET
+72 463 m 540 463 l S
+BT /F1 10.5 Tf 72 445 Td (Flask: serves the web pages and routes.) Tj ET
+BT /F1 10.5 Tf 72 426 Td (pandas: builds the input DataFrame in the same feature order used during training.) Tj ET
+BT /F1 10.5 Tf 72 407 Td (scikit-learn / XGBoost: used during training and prediction.) Tj ET
+BT /F1 10.5 Tf 72 388 Td (joblib: loads and saves the trained model and scaler files.) Tj ET
+BT /F1 10.5 Tf 72 369 Td (PostgreSQL with psycopg2: stores patient prediction records.) Tj ET
+BT /F1 10.5 Tf 72 350 Td (HTML/CSS/Jinja templates: render the bilingual user interface.) Tj ET
+BT /F1 10.5 Tf 72 331 Td (unittest: tests the app routes, prediction helpers, and database behavior.) Tj ET
+BT /F1 16 Tf 72 296 Td (3. User Flow) Tj ET
+72 288 m 540 288 l S
+BT /F1 10.5 Tf 72 270 Td (1. The user opens the home page at /.) Tj ET
+BT /F1 10.5 Tf 72 251 Td (2. The user can switch language with FR or AR in the header.) Tj ET
+BT /F1 10.5 Tf 72 232 Td (3. The user opens /predict and fills in the patient form.) Tj ET
+BT /F1 10.5 Tf 72 213 Td (4. app.py sends the submitted form to prediction.py for validation.) Tj ET
+BT /F1 10.5 Tf 72 194 Td (5. prediction.py builds a pandas DataFrame, scales the values, and asks the model for a) Tj ET
+BT /F1 10.5 Tf 72 179 Td (prediction and probability.) Tj ET
+BT /F1 10.5 Tf 72 160 Td (6. app.py asks database.py to save the patient information and prediction result.) Tj ET
+BT /F1 10.5 Tf 72 141 Td (7. The result page shows the risk label, probability, patient values, and whether the) Tj ET
+BT /F1 10.5 Tf 72 126 Td (database save worked.) Tj ET
+BT /F1 10.5 Tf 72 107 Td (8. The /patients page lists recent records saved in PostgreSQL.) Tj ET
+72 42 m 540 42 l S
+BT /F1 9 Tf 500 28 Td (Page 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3462 >>
+stream
+BT /F1 9 Tf 72 795 Td (Diabetes Prediction App Documentation) Tj ET
+72 785 m 540 785 l S
+BT /F1 16 Tf 72 744 Td (4. Machine Learning Inputs) Tj ET
+72 736 m 540 736 l S
+BT /F1 10.5 Tf 72 718 Td (The model expects exactly these eight features, in this order:) Tj ET
+BT /F1 10.5 Tf 72 699 Td (Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction,) Tj ET
+BT /F1 10.5 Tf 72 684 Td (Age.) Tj ET
+BT /F1 10.5 Tf 72 665 Td (prediction.py keeps this order in FEATURE_NAMES. This matters because the scaler and model) Tj ET
+BT /F1 10.5 Tf 72 650 Td (were trained with the same column order.) Tj ET
+BT /F1 10.5 Tf 72 631 Td (The form field names are different from the dataset column names in a few cases, so) Tj ET
+BT /F1 10.5 Tf 72 616 Td (FORM_FIELDS maps web form names to training feature names.) Tj ET
+BT /F1 16 Tf 72 581 Td (5. Database Behavior) Tj ET
+72 573 m 540 573 l S
+BT /F1 10.5 Tf 72 555 Td (database.py connects to PostgreSQL using environment variables: DB_HOST, DB_PORT, DB_NAME,) Tj ET
+BT /F1 10.5 Tf 72 540 Td (DB_USER, and DB_PASSWORD.) Tj ET
+BT /F1 10.5 Tf 72 521 Td (When saving or listing records, the app creates the patient_predictions table if it does not) Tj ET
+BT /F1 10.5 Tf 72 506 Td (already exist.) Tj ET
+BT /F1 10.5 Tf 72 487 Td (Saved data includes patient name, medical inputs, prediction label, probability percentage,) Tj ET
+BT /F1 10.5 Tf 72 472 Td (high-risk boolean, and creation timestamp.) Tj ET
+BT /F1 10.5 Tf 72 453 Td (If PostgreSQL is not running, the prediction still works. The app shows a warning that the) Tj ET
+BT /F1 10.5 Tf 72 438 Td (save failed instead of crashing the request.) Tj ET
+BT /F1 16 Tf 72 403 Td (6. Language Switch) Tj ET
+72 395 m 540 395 l S
+BT /F1 10.5 Tf 72 377 Td (translations.py contains two dictionaries: fr and ar.) Tj ET
+BT /F1 10.5 Tf 72 358 Td (app.py stores the selected language in the Flask session through /language/<language>.) Tj ET
+BT /F1 10.5 Tf 72 339 Td (Templates call t\("key"\) to display the correct text for the active language.) Tj ET
+BT /F1 10.5 Tf 72 320 Td (base.html sets dir="rtl" for Arabic and dir="ltr" for French, so Arabic text aligns) Tj ET
+BT /F1 10.5 Tf 72 305 Td (correctly.) Tj ET
+BT /F1 16 Tf 72 270 Td (7. File-by-File Explanation) Tj ET
+72 262 m 540 262 l S
+BT /F1 10.5 Tf 72 244 Td (app.py: Main Flask application. Defines routes for home, prediction form, patient records,) Tj ET
+BT /F1 10.5 Tf 72 229 Td (and language switching. Loads the trained model and scaler once when the app starts.) Tj ET
+BT /F1 10.5 Tf 72 210 Td (prediction.py: Prediction helper module. Validates form values, builds the DataFrame, scales) Tj ET
+BT /F1 10.5 Tf 72 195 Td (the patient data, runs the model, and returns a readable prediction result.) Tj ET
+BT /F1 10.5 Tf 72 176 Td (translations.py: Stores all French and Arabic user-interface text and exposes) Tj ET
+BT /F1 10.5 Tf 72 161 Td (get_translation\(language, key\).) Tj ET
+BT /F1 10.5 Tf 72 142 Td (database.py: Handles PostgreSQL connection, creates the patient_predictions table, saves) Tj ET
+BT /F1 10.5 Tf 72 127 Td (prediction records, and lists recent saved records.) Tj ET
+BT /F1 10.5 Tf 72 108 Td (train_model.py: Training script. Loads diabetes.csv, cleans impossible zero values, fills) Tj ET
+BT /F1 10.5 Tf 72 93 Td (missing values, trains multiple models, compares them, and saves the best model and scaler.) Tj ET
+72 42 m 540 42 l S
+BT /F1 9 Tf 500 28 Td (Page 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3358 >>
+stream
+BT /F1 9 Tf 72 795 Td (Diabetes Prediction App Documentation) Tj ET
+72 785 m 540 785 l S
+BT /F1 10.5 Tf 72 760 Td (README.md: Project instructions for setup, running the app, running tests, database) Tj ET
+BT /F1 10.5 Tf 72 745 Td (configuration, language switching, and model training.) Tj ET
+BT /F1 10.5 Tf 72 726 Td (requirements.txt: Lists Python packages needed by the project.) Tj ET
+BT /F1 10.5 Tf 72 707 Td (.gitignore: Tells Git to ignore generated/local files such as venv, __pycache__, .env, and) Tj ET
+BT /F1 10.5 Tf 72 692 Td (temporary test caches.) Tj ET
+BT /F1 16 Tf 72 657 Td (8. Data and Model Files) Tj ET
+72 649 m 540 649 l S
+BT /F1 10.5 Tf 72 631 Td (diabetes.csv: Dataset used by train_model.py. It contains the medical input columns and the) Tj ET
+BT /F1 10.5 Tf 72 616 Td (Outcome target column.) Tj ET
+BT /F1 10.5 Tf 72 597 Td (diabetes_model.pkl: Saved trained model used by the Flask app for predictions.) Tj ET
+BT /F1 10.5 Tf 72 578 Td (scaler.pkl: Saved StandardScaler used to transform patient input values before prediction.) Tj ET
+BT /F1 10.5 Tf 72 559 Td (These files are important. Deleting diabetes_model.pkl or scaler.pkl will stop the app from) Tj ET
+BT /F1 10.5 Tf 72 544 Td (making predictions unless you retrain the model.) Tj ET
+BT /F1 16 Tf 72 509 Td (9. Templates) Tj ET
+72 501 m 540 501 l S
+BT /F1 10.5 Tf 72 483 Td (templates/base.html: Shared layout used by every page. Contains the header, navigation) Tj ET
+BT /F1 10.5 Tf 72 468 Td (links, and FR/AR language switch.) Tj ET
+BT /F1 10.5 Tf 72 449 Td (templates/index.html: Home page. Explains the purpose of the application and links to) Tj ET
+BT /F1 10.5 Tf 72 434 Td (prediction and patient records.) Tj ET
+BT /F1 10.5 Tf 72 415 Td (templates/predict.html: Patient input form. Displays validation errors when submitted values) Tj ET
+BT /F1 10.5 Tf 72 400 Td (are missing or invalid.) Tj ET
+BT /F1 10.5 Tf 72 381 Td (templates/result.html: Shows the prediction result, probability, submitted values, database) Tj ET
+BT /F1 10.5 Tf 72 366 Td (save status, and medical warning.) Tj ET
+BT /F1 10.5 Tf 72 347 Td (templates/patients.html: Shows recent saved patient predictions from the database, or an) Tj ET
+BT /F1 10.5 Tf 72 332 Td (empty/error state.) Tj ET
+BT /F1 16 Tf 72 297 Td (10. Static Files) Tj ET
+72 289 m 540 289 l S
+BT /F1 10.5 Tf 72 271 Td (static/styles.css: Main stylesheet. Controls layout, colors, buttons, form design, result) Tj ET
+BT /F1 10.5 Tf 72 256 Td (cards, tables, mobile behavior, and right-to-left Arabic display.) Tj ET
+BT /F1 16 Tf 72 221 Td (11. Tests) Tj ET
+72 213 m 540 213 l S
+BT /F1 10.5 Tf 72 195 Td (test_app.py: Tests Flask routes, language switching, prediction form validation, successful) Tj ET
+BT /F1 10.5 Tf 72 180 Td (prediction display, and patient records page behavior.) Tj ET
+BT /F1 10.5 Tf 72 161 Td (test_prediction.py: Tests form parsing, validation errors in French and Arabic, DataFrame) Tj ET
+BT /F1 10.5 Tf 72 146 Td (feature order, and prediction result formatting.) Tj ET
+BT /F1 10.5 Tf 72 127 Td (test_db.py: Tests that database configuration uses environment variables and that saving a) Tj ET
+BT /F1 10.5 Tf 72 112 Td (prediction builds the correct insert data.) Tj ET
+BT /F1 10.5 Tf 72 93 Td (Tests can be run with: python -m unittest -v) Tj ET
+72 42 m 540 42 l S
+BT /F1 9 Tf 500 28 Td (Page 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1352 >>
+stream
+BT /F1 9 Tf 72 795 Td (Diabetes Prediction App Documentation) Tj ET
+72 785 m 540 785 l S
+BT /F1 16 Tf 72 744 Td (12. How to Run the Project) Tj ET
+72 736 m 540 736 l S
+BT /F1 10.5 Tf 72 718 Td (1. Create and activate a virtual environment.) Tj ET
+BT /F1 10.5 Tf 72 699 Td (2. Install packages with: pip install -r requirements.txt) Tj ET
+BT /F1 10.5 Tf 72 680 Td (3. Start the app with: python app.py) Tj ET
+BT /F1 10.5 Tf 72 661 Td (4. Open: http://127.0.0.1:5000) Tj ET
+BT /F1 10.5 Tf 72 642 Td (5. Optional: configure PostgreSQL environment variables before running the app.) Tj ET
+BT /F1 16 Tf 72 607 Td (13. Useful Next Improvements) Tj ET
+72 599 m 540 599 l S
+BT /F1 10.5 Tf 72 581 Td (Add login/authentication before showing patient records.) Tj ET
+BT /F1 10.5 Tf 72 562 Td (Add a record detail page for each saved prediction.) Tj ET
+BT /F1 10.5 Tf 72 543 Td (Add delete/export features for patient records.) Tj ET
+BT /F1 10.5 Tf 72 524 Td (Use database migrations for production table management.) Tj ET
+BT /F1 10.5 Tf 72 505 Td (Store only necessary patient information and follow privacy/security rules if real patient) Tj ET
+BT /F1 10.5 Tf 72 490 Td (data is used.) Tj ET
+BT /F1 10.5 Tf 72 471 Td (Add model version tracking so each saved prediction records which model made it.) Tj ET
+72 42 m 540 42 l S
+BT /F1 9 Tf 500 28 Td (Page 4) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000000330 00000 n 
+0000003515 00000 n 
+0000003641 00000 n 
+0000007155 00000 n 
+0000007281 00000 n 
+0000010691 00000 n 
+0000010819 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+12224
+%%EOF
